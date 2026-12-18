@@ -1,0 +1,116 @@
+:root {
+  --bg: #f4f5fc;
+  --card: #ffffff;
+  --text: #1a1e3f;
+  --muted: #646a8c;
+  --line: #e1e3f0;
+  --primary: #5a44f2;
+  --primary-dark: #4733d6;
+  --low: #1f9d8f;
+  --medium: #d98a1c;
+  --high: #d9435e;
+}
+
+[data-theme="dark"] {
+  --bg: #0d1130;
+  --card: #161b48;
+  --text: #e7e9ff;
+  --muted: #a9aed6;
+  --line: #2a3170;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  display: grid;
+  place-items: start center;
+  padding: 48px 16px;
+  transition: background 0.3s, color 0.3s;
+}
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+.app {
+  width: 100%; max-width: 620px;
+  background: var(--card); border: 1px solid var(--line); border-radius: 20px;
+  padding: 28px; box-shadow: 0 10px 40px rgba(13, 17, 48, 0.08);
+  transition: background 0.3s;
+}
+
+.app-head { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 24px; }
+h1 { font-size: 1.7rem; letter-spacing: -0.02em; }
+.subtitle { color: var(--muted); font-size: 0.95rem; margin-top: 2px; }
+
+.icon-btn {
+  width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line);
+  background: transparent; font-size: 1.1rem; cursor: pointer;
+}
+.icon-btn:hover { border-color: var(--primary); }
+
+/* Form */
+.task-form { display: grid; grid-template-columns: 1fr auto auto; gap: 10px; margin-bottom: 20px; }
+.task-form input, .task-form select {
+  padding: 12px 14px; border-radius: 10px; border: 1px solid var(--line);
+  background: var(--bg); color: var(--text); font: inherit;
+}
+.task-form input:focus, .task-form select:focus { outline: 2px solid var(--primary); border-color: transparent; }
+.add-btn {
+  padding: 12px 20px; border: none; border-radius: 10px; cursor: pointer;
+  background: var(--primary); color: #fff; font: inherit; font-weight: 600;
+  transition: background 0.2s;
+}
+.add-btn:hover { background: var(--primary-dark); }
+
+/* Toolbar */
+.toolbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+.filters { display: flex; gap: 6px; }
+.filter {
+  padding: 6px 14px; border-radius: 999px; border: 1px solid var(--line);
+  background: transparent; color: var(--muted); font: inherit; font-size: 0.88rem; cursor: pointer;
+}
+.filter:hover { color: var(--text); }
+.filter.is-active { background: var(--primary); border-color: var(--primary); color: #fff; }
+.count { color: var(--muted); font-size: 0.9rem; }
+
+/* List */
+.task-list { list-style: none; display: grid; gap: 8px; }
+.task {
+  display: flex; align-items: center; gap: 12px; padding: 12px 14px;
+  border: 1px solid var(--line); border-radius: 12px; background: var(--bg);
+}
+.task input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--primary); cursor: pointer; flex: none; }
+.task-text { flex: 1; overflow-wrap: anywhere; }
+.task.done .task-text { text-decoration: line-through; color: var(--muted); }
+
+.badge { font-size: 0.72rem; font-weight: 600; padding: 3px 10px; border-radius: 999px; color: #fff; flex: none; }
+.badge.low { background: var(--low); }
+.badge.medium { background: var(--medium); }
+.badge.high { background: var(--high); }
+
+.delete {
+  border: none; background: transparent; color: var(--muted); font-size: 1.2rem; cursor: pointer; line-height: 1;
+  padding: 4px 8px; border-radius: 8px;
+}
+.delete:hover { color: var(--high); background: rgba(217, 67, 94, 0.1); }
+
+.empty { text-align: center; color: var(--muted); padding: 28px 0; }
+
+.app-foot { margin-top: 18px; text-align: right; }
+.link-btn { background: none; border: none; color: var(--primary); font: inherit; font-size: 0.9rem; cursor: pointer; }
+.link-btn:hover { text-decoration: underline; }
+
+:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+
+@media (max-width: 520px) {
+  .app { padding: 20px 16px; }
+  .task-form { grid-template-columns: 1fr 1fr; }
+  .task-form input { grid-column: 1 / -1; }
+  .add-btn { grid-column: auto; }
+}

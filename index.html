@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TaskFlow | Simple Task Manager</title>
+  <meta name="description" content="TaskFlow is a simple task manager built with HTML, CSS and JavaScript." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+
+    <header class="app-head">
+      <div>
+        <h1>TaskFlow</h1>
+        <p class="subtitle">Plan your day and finish what matters.</p>
+      </div>
+      <button id="themeBtn" class="icon-btn" type="button" aria-label="Switch to dark mode">🌙</button>
+    </header>
+
+    <form id="taskForm" class="task-form" autocomplete="off">
+      <label for="taskInput" class="sr-only">New task</label>
+      <input id="taskInput" type="text" placeholder="Add a new task" maxlength="80" required />
+
+      <label for="priority" class="sr-only">Priority</label>
+      <select id="priority">
+        <option value="low">Low</option>
+        <option value="medium" selected>Medium</option>
+        <option value="high">High</option>
+      </select>
+
+      <button type="submit" class="add-btn">Add task</button>
+    </form>
+
+    <div class="toolbar">
+      <div class="filters" role="group" aria-label="Filter tasks">
+        <button class="filter is-active" data-filter="all" type="button">All</button>
+        <button class="filter" data-filter="active" type="button">Active</button>
+        <button class="filter" data-filter="done" type="button">Done</button>
+      </div>
+      <p class="count" id="count" aria-live="polite">0 tasks left</p>
+    </div>
+
+    <ul id="taskList" class="task-list"></ul>
+    <p id="emptyMsg" class="empty" hidden>No tasks here yet. Add your first task above.</p>
+
+    <footer class="app-foot">
+      <button id="clearDone" class="link-btn" type="button">Clear completed</button>
+    </footer>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
