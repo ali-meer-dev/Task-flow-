@@ -27,9 +27,6 @@ A simple task manager built with HTML, CSS and JavaScript. Add tasks, set a prio
 
 You can also open `index.html` directly in any browser.
 
-## Live demo
-
-Add your GitHub Pages link here after you publish the project.
 
 ## What I learned
 
