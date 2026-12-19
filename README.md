@@ -2,8 +2,7 @@
 
 A task manager that runs in the browser, written in plain HTML, CSS and JavaScript. You can add tasks, give each one a priority, tick them off and filter the list. Everything is saved in the browser, so your tasks are still there when you come back.
 
-**Live demo:** https://YOURUSERNAME.github.io/taskflow-app/
-
+**Live demo:** https://ali-meer-dev.github.io/Task-flow-/
 <p align="center">
   <img src="screenshot-light.png" width="48%" alt="TaskFlow in light mode" />
   <img src="screenshot-dark.png" width="48%" alt="TaskFlow in dark mode" />
